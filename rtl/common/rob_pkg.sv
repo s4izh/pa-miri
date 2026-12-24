@@ -1,3 +1,6 @@
+`ifndef _ROB_PKG_M_
+`define _ROB_PKG_M_
+
 `include "harness_params.svh"
 
 package rob_pkg;
@@ -96,3 +99,5 @@ package rob_pkg;
     } cam_rsp_t;
 
 endpackage
+
+`endif
