@@ -58,5 +58,5 @@ you can automatically calculate the speedup of a "Unified Cache" configuration
 against a "Base" configuration across an entire suite of tests.
 
 ```bash
-harness analyze regression --baseline base
+harness analyze gandul-cosim --baseline base
 ```

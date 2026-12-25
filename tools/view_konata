@@ -2,7 +2,7 @@
 
 if [ -z "$1" ]; then
     echo "Usage: $0 <simulation_log_file>"
-    echo "Example: $0 build/rv_pa2/anyrom/verilator/outputs/my_test.log"
+    echo "Example: $0 build/gandul/anyrom/verilator/outputs/my_test.log"
     exit 1
 fi
 

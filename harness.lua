@@ -191,20 +191,6 @@ harness.add_suite({
     sw_deps = { crt.outputs.obj } 
 })
 
-harness.add_suite({
-    name = "isa_opt",
-    base_dir = "programs/tohost_tests",
-    pattern = "**/*.s",
-    tool = "riscv_gcc",
-    plusargs = {},
-    vars = {
-        cflags = cfg.cflags_base .. "-O3",
-        ld = "programs/link.ld"
-    },
-    program_overrides = {},
-    sw_deps = {}
-})
-
 -- Simulator definitions
 harness.add_simulator({
     name = "verilator",
@@ -231,23 +217,6 @@ harness.add_simulator({
 })
 
 -- Testbench definitions
-harness.add_testbench({
-    name = "rv_pa3.anyrom",
-    filelist = "sim/rv_pa3/anyrom/filelist.f",
-    run_template = "$bin $plusargs +VCD_FILE=waves.fst +ROM_FILE=$rom +SRAM_FILE=$sram +TIMEOUT_CYCLES=10000",
-    sw_deps = {}
-})
-
-harness.add_testbench({
-    name = "rv_pa3.cosim",
-    filelist = "sim/rv_pa3/cosim/filelist.f",
-    run_template = "$bin $plusargs +VCD_FILE=waves.fst +ROM_FILE=$rom +SRAM_FILE=$sram +TIMEOUT_CYCLES=10000",
-    vars = {
-          COSIM_DPI_LIB = harness.abspath(cosim.outputs.lib)
-    },
-    sw_deps = { cosim.outputs.lib },
-})
-
 harness.add_testbench({
     name = "gandul.anyrom",
     filelist = "sim/gandul/anyrom/filelist.f",
@@ -363,30 +332,6 @@ harness.add_param_set({
     }),
     plusargs = {},
     sim_templates = {}
-})
-
-harness.add_experiment({
-    name = "regression",
-    testbench = "rv_pa3.anyrom",
-    param_sets = { "base", "delayer_1", "delayer_10" },
-    suites = { "isa" },
-    simulators = { "verilator" }
-})
-
-harness.add_experiment({
-    name = "opt",
-    testbench = "rv_pa3.anyrom",
-    param_sets = { "base" },
-    suites = { "isa", "isa_opt" },
-    simulators = { "verilator" }
-})
-
-harness.add_experiment({
-    name = "rv_pa3_cosim",
-    testbench = "rv_pa3.cosim",
-    param_sets = { "base" },
-    suites = { "isa" },
-    simulators = { "verilator" }
 })
 
 harness.add_experiment({

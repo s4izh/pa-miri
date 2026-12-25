@@ -13,7 +13,7 @@ local config = {
     arch_flags = "-march=rv32im -mabi=ilp32 -Iprograms",
 
     -- orchestrator/simulation configuration
-    orchestrator_test = "rv_pa1.anyrom",
+    orchestrator_test = "gandul.anyrom",
     simulator = "vsim"
 }
 

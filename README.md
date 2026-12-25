@@ -3,6 +3,9 @@
 This document explains the uArch details of each individual assignment.
 For details about the project's structure, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Only the final processor (gandul) is in this tree. The code of the first three
+assignments (`rv_pa1`, `rv_pa2` and `rv_pa3`) is in the branch `archive/rv_pa`.
+
 ## 1. RISC-V Processor Architecture assignment 1 (rv_pa1)
 
 This assignment consists of the design of a single-cycle processor (every cycle, 1 instruction is executed). 
@@ -301,9 +304,6 @@ Options:
 ```
 $ harness simulate
 Available Experiments:
-  - regression
-  - opt
-  - rv_pa3_cosim
   - rob
   - store_buffer
   - gandul
